@@ -50,10 +50,11 @@ Jargon is defined once here. Other pages link back instead of re-explaining.
 | Term | Plain meaning |
 |------|----------------|
 | **Role** | One of **Admin**, **Inventory manager**, or **Scanner**. Controls menus and actions. Users without a role get **403**. See [[Roles-and-permissions]]. |
+| **Department** | Scope for operational data; non-admins only see departments they belong to. Admins manage departments under Admin → Departments. |
 | **SSO** | Optional Google or Microsoft sign-in for **existing** users only. Admins create accounts first; there is no just-in-time user creation from SSO. |
 | **PWA** | Progressive Web App — installable shortcut on phone/tablet. Shell assets may cache; **data operations require being online**. |
 | **Secure context / HTTPS** | Browsers only allow the camera scanner over HTTPS. Plain HTTP to a LAN host shows a blank or blocked camera. |
-| **Preview / developer features** | Optional modules (connections, RU visualiser, labels, stock, etc.) enabled per user (admin-controlled). Until enabled, related menus and tabs stay hidden. |
+| **Preview / developer features** | Optional modules (connections, RU visualiser, labels, stock, email, rigging) enabled per user (admin-controlled). Until enabled, related menus and tabs stay hidden. |
 | **Guest stock QR** | Token URL so someone can adjust a tracked stock item without logging in (rate-limited). Treat like a physical key; disable with env if unused. See [[Module-Stock-consumables]]. |
 | **REST API** | Bearer-token HTTP API for integrations (assets, lists, compare, scan). See [[REST-API]]. |
 

@@ -12,12 +12,18 @@ Roles: [[Roles-and-permissions]]. Terms: [[Glossary]].
 
 ### 1. Create users and assign roles
 
+![Admin users](images/admin-users-desktop.png)
+
+
+
 1. Sign in as an admin.
 2. Create each person with **exactly one** appropriate role: **admin**, **inventory manager**, or **scanner**.
 3. Give a temporary password that meets complexity rules (8+ characters, uppercase, number or symbol), or confirm SSO is configured for existing users only.
 4. Tell them the HTTPS URL and who their champion is.
 
 **Done when:** Every active user can sign in without a roleless **403**.
+
+Assign **departments** on the user form when your org uses multi-department isolation (Admin → Departments).
 
 There is **no self-registration** for production orgs. Optional **Google** / **Microsoft** sign-in only works for accounts you already created — SSO does not auto-provision new people.
 

@@ -74,6 +74,10 @@ Until the feature is enabled on your user, those menus stay hidden ([[Preview-fe
 
 ---
 
+
+
+![Compare lists](images/reports-compare-desktop.png)
+
 ## Related
 
 - [[Stocktake-playbook]]

@@ -92,6 +92,10 @@ When you add item types, custom fields, or change location names:
 
 ---
 
+
+
+![Import wizard](images/import-desktop.png)
+
 ## Related
 
 - [[Migration-from-spreadsheets]]

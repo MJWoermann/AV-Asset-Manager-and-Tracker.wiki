@@ -142,6 +142,10 @@ Non-thread asset resolution fallbacks: exact match on `fmi_ast`, `tp_barcode`, `
 
 ---
 
+
+
+![Email settings](images/admin-email-desktop.png)
+
 ## Related
 
 * [[Cron-queue-and-monitoring]]

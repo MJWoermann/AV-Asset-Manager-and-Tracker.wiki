@@ -45,6 +45,14 @@ Ask an admin before enabling anything in production if your organisation stages 
 
 ---
 
+
+
+**Examples**
+
+| Labels | RU visualiser | Rigging |
+|--------|---------------|---------|
+| ![Labels](images/labels-desktop.png) | ![Rack](images/asset-rack-desktop.png) | ![Rigging](images/rigging-desktop.png) |
+
 ## Related
 
 - [[Quickstart-Admin]]

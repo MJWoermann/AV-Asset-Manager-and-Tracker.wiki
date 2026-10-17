@@ -127,6 +127,10 @@ Outbound from host + split DNS: [[Network-and-firewall]].
 
 ---
 
+
+
+![SSO settings](images/admin-sso-desktop.png)
+
 ## Related
 
 * [[Account-lifecycle]]

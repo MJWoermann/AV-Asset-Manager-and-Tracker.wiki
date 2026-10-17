@@ -119,6 +119,10 @@ You can link an optional **asset list** to the event when the flown package is t
 
 ---
 
+
+
+![Rigging hub](images/rigging-desktop.png)
+
 ## Related
 
 - [[Preview-features]]

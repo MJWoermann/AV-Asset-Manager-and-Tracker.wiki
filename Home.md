@@ -5,7 +5,7 @@
 
 AV Asset Manager is a **self-hosted web app** for tracking AV equipment and running barcode stocktakes — a shared catalogue, scan sessions on phone or desktop, and Compare reports that show what you expected versus what you found.
 
-![Product overview placeholder](images/home-overview.png)
+![Product overview](images/home-overview.png)
 
 ---
 
@@ -36,6 +36,14 @@ AV Asset Manager is a **self-hosted web app** for tracking AV equipment and runn
 The app installs on a phone like a Progressive Web App, but **scanning and saving need a network connection**. Camera scan on phones requires **HTTPS**. See [[Known-limitations]] and [[Phone-and-PWA-setup]].
 
 ---
+
+
+
+## Getting around
+
+Main menu (desktop and phone): **Dashboard**, **Scan**, **Assets**, **Lists**, **Reports**, **Maintenance**, **Data**, optional **Rigging**, plus **Admin** / profile for settings.
+
+![Mobile navigation](images/mobile-nav-menu.png)
 
 ## How this wiki is organised
 

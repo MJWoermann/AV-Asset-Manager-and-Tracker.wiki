@@ -54,6 +54,10 @@ Enablement overview: [[Preview-features]]. Identifier strategy: [[Barcode-and-sc
 
 ---
 
+
+
+![Labels](images/labels-desktop.png)
+
 ## Related
 
 - [[Preview-features]]

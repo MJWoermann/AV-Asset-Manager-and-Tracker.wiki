@@ -14,13 +14,14 @@ There are three application roles. An administrator assigns them when creating o
 | Dashboard, Scan, view/edit assets | ✓ | ✓ | ✓ |
 | Delete assets | ✓ | ✓ | |
 | View lists; use Reports | ✓ | ✓ | ✓ |
-| Create/edit lists, locations, item types, field sets | ✓ | ✓ | |
+| Create locations, manufacturers, and models | ✓ | ✓ | ✓ |
+| Edit/delete locations & catalogue; create/edit lists, item types, field sets | ✓ | ✓ | |
 | Import / export spreadsheets | ✓ | ✓ | |
 | File library (central index & delete) | ✓ | ✓ | |
 | Attach files on assets / maintenance | ✓ | ✓ | ✓ |
-| Add maintenance logs | ✓ | ✓ | ✓ |
+| Add maintenance logs; use Maintenance hub (repairs / spares) | ✓ | ✓ | ✓ |
 | Delete maintenance logs | ✓ | ✓ | |
-| Manage users, SSO, storage/backup, export columns | ✓ | | |
+| Manage users, departments, SSO, storage/backup, export columns, email | ✓ | | |
 | Enable preview / developer features on profiles | ✓ | | |
 
 **How to choose**
@@ -47,6 +48,11 @@ There are three application roles. An administrator assigns them when creating o
 - SSO binds to an **existing** user (typically by email). It does **not** auto-provision new people (no JIT).  
 - Domain allow-lists apply when SSO is configured — see [[SSO-Google-and-Microsoft]].  
 - Full create / reset / offboard steps: [[Account-lifecycle]].
+
+### Departments
+
+Admins manage **Departments** under Admin → Departments and assign users on the user form. Non-admin users only see operational data in departments they belong to; admins can browse without membership.
+
 
 ---
 

@@ -69,6 +69,16 @@ On **Assets** or a **list**, select multiple rows and apply a shared change (sta
 
 ---
 
+
+
+**Assets catalogue**
+
+![Assets](images/assets-desktop.png)
+
+**Asset details**
+
+![Asset details](images/asset-show-desktop.png)
+
 ## Related
 
 - [[Asset-lifecycle-and-status]]

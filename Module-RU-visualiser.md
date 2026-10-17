@@ -53,6 +53,10 @@ Enablement: [[Preview-features]]. Modelling rules: [[Parent-child-and-racks]].
 
 ---
 
+
+
+![RU visualiser](images/asset-rack-desktop.png)
+
 ## Related
 
 - [[Preview-features]]

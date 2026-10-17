@@ -86,6 +86,10 @@ Nightly schedule (when `BACKUP_DISK` is set): `app:backup` at 02:15 — [[Cron-q
 
 ---
 
+
+
+![Storage settings](images/admin-storage-desktop.png)
+
 ## Related
 
 * [[Backup-and-storage]]

@@ -8,6 +8,14 @@ Terms like **asset**, **event list**, **scan session**, and **unknown scan** are
 
 ---
 
+**Scan**
+
+| Desktop | Mobile |
+|---------|--------|
+| ![Scan desktop](images/scan-desktop.png) | ![Scan mobile](images/scan-mobile.png) |
+
+
+
 ## Before you start
 
 Ask your champion or inventory manager for:

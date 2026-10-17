@@ -54,7 +54,7 @@ Repo `docs/` in the application repository remains **developer / source** materi
 - [ ] Links use GitHub wiki style `[[Page-Name]]`  
 - [ ] No secrets, passwords, or real `.env` values  
 - [ ] Related links point at Sidebar siblings, not a dump of the whole wiki  
-- [ ] Screenshot placeholders use stable names under `images/` if you add art later  
+- [ ] Screenshots use stable names under wiki `images/` (mirrors of repo `docs/images/` where applicable)  
 
 ---
 
@@ -65,6 +65,12 @@ Repo `docs/` in the application repository remains **developer / source** materi
 - Do not commit credentials into wiki history.
 
 ---
+
+
+
+## Screenshots
+
+Staff screenshots live in this wiki repository under `images/`. When UI changes, regenerate from a running app (repo script `scripts/capture-docs-screenshots.mjs`), update `docs/images/` in the application repo, then copy the staff-facing subset into this wiki `images/` folder and refresh embeds on Home, quickstarts, and module pages.
 
 ## Related
 
