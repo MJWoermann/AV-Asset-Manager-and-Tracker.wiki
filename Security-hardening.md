@@ -25,10 +25,10 @@ This is defensive operational guidance — not a penetration-test report.
 ## Already strong in the product
 
 - Public registration defaults **off**  
-- Authenticated web/API access requires Spatie role `admin`, `inventory_manager`, or `scanner` (roleless → **403**)  
-- API tokens refused without a role  
-- Developer feature flags admin-only  
-- Connection/RU writes manager-gated  
+- Authenticated web access requires a role. Roleless users get **403**. **External repairer** only reaches assigned repairs. Custom roles work when they have permissions ([[Roles-and-permissions]]).  
+- API tokens need staff access (a role other than External repairer, with at least one operational permission; Administrator always qualifies).  
+- Developer features stay off until an administrator enables them on their own Profile, or on **Admin → Roles** for other people.  
+- Connection and RU writes need **Manage interfaces, connections, buses, and rack placements** (Inventory manager and Administrator by default).  
 - URL file downloads allow only `http`/`https`  
 - Guest stock surface can be disabled with `STOCK_GUEST_ENABLED=false`  
 - SSO is existing-users-only with domain allow-list  
@@ -143,28 +143,30 @@ Deep networking: [[Network-and-firewall]].
 
 ---
 
-## Role expectation (target)
+## Role expectation
 
-| Capability | admin | inventory_manager | scanner | No role |
-|------------|:-----:|:-----------------:|:-------:|:-------:|
-| View assets / lists | ✓ | ✓ | ✓ | ✗ |
-| Create / update assets | ✓ | ✓ | ✓* | ✗ |
-| Delete assets / manage users / SSO / storage | ✓ | — | — | ✗ |
-| Import / export | ✓ | ✓ | — | ✗ |
-| Scan into event lists | ✓ | ✓ | ✓ | ✗ |
-| API Bearer token | ✓ | ✓ | ✓ | ✗ |
-| Guest stock QR | token | token | token | token‡ |
+Staff defaults are on [[Roles-and-permissions]]. Summary for hardening:
 
-\* Product today allows scanners to edit asset details — keep or tighten deliberately.  
-‡ Valid token only; control via revoke + network + kill-switch.
+| Capability | Administrator | Inventory manager | Scanner | External repairer | No role |
+|------------|:-------------:|:-----------------:|:-------:|:-----------------:|:-------:|
+| View assets / lists | ✓ | ✓ | ✓ | Assigned repair assets only | ✗ |
+| Create / update assets | ✓ | ✓ | ✓ | ✗ | ✗ |
+| Delete assets | ✓ | ✓ | ✗ | ✗ | ✗ |
+| Manage users, roles, departments, SSO, storage | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Import / export / checkout holdings | ✓ | ✓ | ✗ | ✗ | ✗ |
+| Scan into event lists | ✓ | ✓ | ✓ | ✗ | ✗ |
+| API Bearer token | ✓ | ✓ | ✓ | ✗ | ✗ |
+| Guest stock QR | token | token | token | token‡ | token‡ |
 
-Matrix for staff: [[Roles-and-permissions]].
+A custom role follows the permissions you tick. It can call the API when it has staff access (at least one operational permission). External repairer cannot, even if extra boxes are ticked.
+
+‡ Valid token only; control via revoke + network + kill-switch. Guest stock QR is not an app login.
 
 ---
 
 ## Ongoing practices
 
-1. Least privilege — prefer scanner over inventory manager over admin  
+1. Least privilege — prefer Scanner over Inventory manager over Administrator, and External repairer only for assigned bench work  
 2. Dependency hygiene on a cadence  
 3. Secret rotation on offboarding  
 4. Quarterly restore drills — [[Disaster-recovery]]  

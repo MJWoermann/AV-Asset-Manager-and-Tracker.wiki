@@ -106,6 +106,8 @@ Personal Microsoft accounts are not the target; keep single-tenant + your `AZURE
 4. For each person: **Admin → Users** — create user whose **email** exactly matches the IdP (case-insensitive). Assign a role.  
 5. Verify in a private window: buttons appear → IdP sign-in → dashboard; password login still works.
 
+![Admin SSO settings: credential status, provider toggles, and allowed email domains](images/admin-sso.png)
+
 On first successful SSO login, if `email_verified_at` was empty, the app sets it.
 
 ---

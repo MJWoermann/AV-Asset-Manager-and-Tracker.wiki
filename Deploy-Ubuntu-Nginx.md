@@ -224,7 +224,7 @@ Always run migrations after pulling code.
 ## Security checklist (go-live)
 
 - [ ] `APP_DEBUG=false`, `ALLOW_REGISTRATION=false`
-- [ ] Every user has an app role (`admin`, `inventory_manager`, or `scanner`)
+- [ ] Every user has an app role (built-in or custom). Roleless accounts get **403** ([[Roles-and-permissions]])
 - [ ] Strong DB password; MariaDB on localhost; dedicated DB user
 - [ ] HTTPS live; `APP_URL` is `https://…`; `SESSION_SECURE_COOKIE=true`
 - [ ] Test phone trusts CA and camera starts

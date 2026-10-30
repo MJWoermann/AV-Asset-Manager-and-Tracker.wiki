@@ -11,9 +11,11 @@
 
 ## Who can open it
 
-**Admin** role only (Manage users / SSO / storage). Inventory managers and scanners do not get this screen — [[Roles-and-permissions]].
+**Admin** or a custom role with **Export columns, storage, SSO, and email settings**. Inventory manager and Scanner do not get this screen by default — [[Roles-and-permissions]].
 
 IT still owns `.env` disk credentials and CLI restore — [[Backup-and-storage]] · [[Disaster-recovery]].
+
+![Admin Storage page: current disks, migrate attachments, and Backup now](images/admin-storage.png)
 
 ---
 

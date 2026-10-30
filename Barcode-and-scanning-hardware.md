@@ -20,6 +20,7 @@ The scan path prefers **exact identifiers**, then falls back to broader search (
 | Manufacturer serial sticker | **Serial Number** | Great match key; may be tiny or awkward to scan |
 | Network device | **MAC Address** | Normalise formatting in import |
 | Shelf / bag tag you print | Same field you treat as primary | See [[Module-Labels]] |
+| Kanban / guest stock QR | Not an asset field | Opens **Kanban stock update** for that consumable (**kanban-a** / **kanban-b**). Do not store it in FMI, TP, or serial. [[Module-Stock-consumables]] |
 
 **Rule:** One physical barcode value → one asset. Two assets sharing a code create false matches on import and scan.
 
@@ -78,6 +79,7 @@ Buying rugged phones or wedge scanners is an ops decision; it does not change th
 
 ## Related
 
+- [[Module-Stock-consumables]]
 - [[Phone-and-PWA-setup]]
 - [[Module-Labels]]
 - [[Stocktake-playbook]]

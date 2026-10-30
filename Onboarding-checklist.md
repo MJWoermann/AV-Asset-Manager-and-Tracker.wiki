@@ -13,7 +13,8 @@ Deep curricula and ADKAR stages: [[Champions-and-training]], [[Organizational-ch
 ### IT / Admin
 
 - [ ] Account created (no self-registration)
-- [ ] Role assigned: `scanner`, `inventory_manager`, or `admin` ([[Roles-and-permissions]])
+- [ ] Role assigned: a built-in role or a custom role ([[Roles-and-permissions]])
+- [ ] **Departments** ticked when the person is not an administrator
 - [ ] Password meets rules **or** SSO ready for this **existing** user only
 - [ ] User can reach the app URL over the network they will use on the floor
 

@@ -3,9 +3,9 @@
 **Who this is for:** integrators and IT connecting scripts or systems to the app.  
 **What you will achieve:** obtain a Sanctum Bearer token and call the supported JSON endpoints with the correct role expectations.
 
-*Verified against:* `/api` Sanctum routes (token, user, assets, lists, compare, scan).
+*Verified against:* `/api` Sanctum routes. Calls are gated by the signed-in user’s permission (see [[Roles-and-permissions]]), not by a fixed list of three role names.
 
-**Done when:** `POST /api/auth/token` returns a token for a **roled** user, and a sample `GET /api/assets` succeeds with `Authorization: Bearer …`.
+**Done when:** `POST /api/auth/token` returns a token for a user with staff access, and a sample `GET /api/assets` succeeds with `Authorization: Bearer …`.
 
 Prefer spreadsheet import for one-off catalogue loads — [[Integrations-overview]] · [[Import-export-cookbook]].
 
@@ -15,7 +15,9 @@ Prefer spreadsheet import for one-off catalogue loads — [[Integrations-overvie
 
 - Base path: `{APP_URL}/api`  
 - Header: `Authorization: Bearer {token}`  
-- Token issuance and all authenticated routes require one of: `admin`, `inventory_manager`, `scanner`. Roleless accounts receive **403**.
+- Token issuance and staff API routes require **staff access**: a role other than **External repairer**, with at least one operational permission. **Administrator** always qualifies. Roleless accounts and external repairers receive **403**.  
+- A custom role can call only the routes its permissions allow.  
+- Optional `abilities` on the token narrows the token further. Omit `abilities` for full token access (`*`). The route still checks the user’s permission.
 
 `APP_URL` must be reachable from the client (same HTTPS host staff use) — [[Network-and-firewall]] · [[Environment-variables]].
 
@@ -42,17 +44,19 @@ Revoke: `DELETE /api/auth/token` (authenticated). Also revoke on offboarding —
 
 ## Endpoints
 
-| Method | Path | Roles | Description |
+| Method | Path | Needs | Description |
 |--------|------|-------|-------------|
-| GET | `/api/user` | admin, inventory_manager, scanner | Current user + roles |
-| GET | `/api/assets` | admin, inventory_manager, scanner | Paginated assets (`?q=&per_page=`) |
-| GET | `/api/assets/{id}` | admin, inventory_manager, scanner | Asset detail |
-| POST | `/api/assets` | admin, inventory_manager, scanner | Create asset |
-| PUT | `/api/assets/{id}` | admin, inventory_manager, scanner | Update asset |
-| GET | `/api/lists` | admin, inventory_manager, scanner | All lists |
-| GET | `/api/lists/{id}` | admin, inventory_manager, scanner | List with items |
-| POST | `/api/lists/compare` | admin, inventory_manager, scanner | Body: `scanned_list_id`, `inventory_list_id` |
-| POST | `/api/scan` | admin, inventory_manager, scanner | Body: `scan_session_id`, `code`, `quantity?` |
+| GET | `/api/user` | Staff access | Current user + roles |
+| GET | `/api/assets` | List and view assets | Paginated assets (`?q=&per_page=`) |
+| GET | `/api/assets/{id}` | List and view assets | Asset detail |
+| POST | `/api/assets` | Create and update assets | Create asset |
+| PUT | `/api/assets/{id}` | Create and update assets | Update asset |
+| GET | `/api/lists` | List and view inventory/event lists | All lists |
+| GET | `/api/lists/{id}` | List and view inventory/event lists | List with items |
+| POST | `/api/lists/compare` | Compare scanned and inventory lists | Body: `scanned_list_id`, `inventory_list_id` |
+| POST | `/api/scan` | Record scans into a scan session | Body: `scan_session_id`, `code`, `quantity?` |
+
+The same API also covers scan sessions, asset history, checkouts, locations, catalogue, spares, repairs, files, import, users, departments, inbound email actions, and the preview modules (connections, stock, labels, rigging) when that feature is on. Each route uses the permission name from **Admin → Roles**. This table is the stocktake core, not the full catalogue.
 
 Scan rate limit: **60/min**.
 
@@ -76,14 +80,13 @@ curl -sS -X POST -H "Authorization: Bearer YOUR_TOKEN" \
 
 ---
 
-## Web-only features (not on this API)
+## Not on this API
 
 | Feature | Where |
 |---------|--------|
-| Per-user asset table columns | Web UI preferences (`users.preferences`) — API payloads include full model fields |
-| Asset **History** tab | Web UI only; audit logs append-only; not exposed for mutation via API |
-| Admin Storage / SSO / Email settings | Web admin |
-| Preview modules (labels, RU, connections, rigging, guest QR) | Web / feature flags |
+| Per-user asset table columns | Web UI preferences. API asset payloads include the stored fields. |
+| Admin Storage, SSO, and email **settings** screens | Web admin. Applying or rejecting an inbound email action is on the API when email is enabled. |
+| Checkout holdings report page | Web **Reports → Checkout holdings**. Creating and returning a checkout is on the API. |
 
 ---
 

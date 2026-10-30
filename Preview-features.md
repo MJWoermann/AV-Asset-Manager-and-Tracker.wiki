@@ -11,12 +11,14 @@ Deep SOPs: [[Module-Labels]], [[Module-Stock-consumables]], [[Module-Connections
 ## How enablement works
 
 1. Features ship in the product but stay **hidden** until enabled.
-2. Open **Profile → Developer features** (wording in the UI).
-3. Each flag is **per user** — enabling it only affects that account’s menus and asset tabs.
-4. Non-admins may see flags as read-only (“ask an administrator”) depending on your process.
-5. Until enabled, related URLs typically return **not found**.
+2. Administrators turn flags on for themselves under **Profile → Developer features**. The form says enabling a flag only affects that account.
+3. Other users receive a feature from their role. An administrator ticks it under **Admin → Roles → Developer features**. Profile then shows a read-only list: “These features are granted by your role. Only an administrator can change them.”
+4. The role also needs the matching operational permission before those screens save. For the RU visualiser, saving a placement needs **Manage interfaces, connections, buses, and rack placements**.
+5. Until the feature is on, related URLs return **not found**. Ticking a feature on **External repairer** does not open those screens; that role stays on assigned repairs.
 
 **Done when:** Only people who will maintain the module have the flag on.
+
+![Profile page Developer features for an administrator’s own account](images/profile-developer-features.png)
 
 Ask an admin before enabling anything in production if your organisation stages rollouts.
 
@@ -24,12 +26,12 @@ Ask an admin before enabling anything in production if your organisation stages 
 
 ## Feature matrix
 
-| Profile flag | What you get | Enable when… | Main risks |
+| Feature | What you get | Enable when… | Main risks |
 |--------------|--------------|--------------|------------|
 | **Label generator** (`shelf_tag_generator`) | Layout editor; print/PDF from Assets, lists, or Reports → Labels | Catalogue IDs are clean; you need shelf/bag tags | Wrong field on labels → bad scans forever |
 | **Stock / consumables** (`stock_consumables`) | Asset **Stock** tab: quantities, movements, min/max; manager QR tools | You will count consumables on a cadence | **Guest QR** adjusts stock without login — treat like a physical key; server flag `STOCK_GUEST_ENABLED` |
 | **Asset connections** (`asset_connections`) | Ports/interfaces, cable paths, Connection types under Data, Connection map report | You will keep wiring docs current | Stale maps are worse than no maps |
-| **RU visualiser** (`ru_visualiser`) | Asset **Rack** tab: front/rear RU placement for children | Touring racks need elevations; parents/children modelled | Incomplete RU data misleads load-ins |
+| **RU visualiser** (`ru_visualiser`) | Asset **Rack** tab: front/rear RU placement. **Width** can be **Full**, **Half**, or **Third** so two half-width units share one RU | Touring racks need elevations; parents/children modelled | Incomplete RU data misleads load-ins. A half cannot share its span with a third or a full-width unit. [[Module-RU-visualiser]] |
 | **Email integration** (`email_integration`) | Helpdesk-style inbound/outbound hooks (when IT configured mail) | Mail + cron/queue are healthy | Mis-routed mail creating noise on assets |
 | **Rigging** (`rigging`) | Rig events, checklists, motor patches, calculators, calculation logs | You run structural/rig workflows | Do **not** enable for warehouse-only inventory shops |
 

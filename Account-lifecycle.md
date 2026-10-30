@@ -24,13 +24,15 @@
 
 1. Sign in as an administrator.  
 2. Open **Admin → Users → Create**.  
-3. Enter name, email (must match IdP email if they will use SSO), temporary password, theme, and **one** role.  
+3. Enter name, email (must match IdP email if they will use SSO), temporary password, theme, **one** role, and **Departments**.  
 4. Save. Share the URL and whether they use password or SSO.  
 5. Ask them to change the password on first login (Profile) if they will use password day-to-day.
 
+![Admin Users list used to create and manage accounts](images/admin-users.png)
+
 **Password rules:** ≥8 characters, one uppercase letter, and one number **or** symbol.
 
-**Done when:** the user signs in and reaches the dashboard without 403.
+**Done when:** the user signs in and reaches the dashboard (or **Repairs**, for an external repairer) without 403.
 
 First host admin can also come from `php artisan app:install` — [[Deploy-Ubuntu-Nginx]]. Rotate that password immediately.
 
@@ -39,10 +41,11 @@ First host admin can also come from `php artisan app:install` — [[Deploy-Ubunt
 ## Assign or change role (Admin)
 
 1. Admin → Users → edit the person.  
-2. Set role to `admin`, `inventory_manager`, or `scanner`.  
-3. Save.
+2. Set **Role** to **Administrator**, **Inventory manager**, **Scanner**, **External repairer**, or a custom role.  
+3. Tick **Departments** for non-admins. The form says they only see operational data in assigned departments. For an administrator, those boxes match **Profile → Departments to show** (clear all = every department).  
+4. Save.
 
-Prefer least privilege (scanner < inventory manager < admin). Preview/developer features on profiles are admin-only to enable — [[Preview-features]].
+Prefer least privilege. External repairers only see assigned repairs ([[Repairs-and-spares]]). Preview features for non-admins are ticked on the role — [[Preview-features]].
 
 ---
 
@@ -86,7 +89,7 @@ There is no “disable” switch.
 
 ## API / integration accounts
 
-Prefer a named service user with the minimum role (`scanner` or `inventory_manager`) rather than sharing a personal admin. Treat Bearer tokens like passwords — [[REST-API]]. Offboard by deleting the user and regenerating tokens for replacements.
+Prefer a named service user with the minimum role that can call the routes you need (often **Scanner** or **Inventory manager**, or a custom role). **External repairer** cannot obtain an API token. Treat Bearer tokens like passwords — [[REST-API]]. Offboard by deleting the user and regenerating tokens for replacements.
 
 ---
 

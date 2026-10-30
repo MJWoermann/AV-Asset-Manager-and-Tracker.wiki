@@ -56,14 +56,17 @@ If the camera does not open, stop and follow [[Phone-and-PWA-setup]] — do not 
 
 ### 4. Run one stocktake session
 
+![Scan to event page used during a stocktake session](images/scan-to-event.png)
+
 1. On **Scan**, start a session.
 2. Choose the **event list** (where scans go). Optionally pick the **inventory list** so you see live “expected / not expected” feedback.
-3. Optionally set a default **location** or **status** for assets you touch this session (only if your manager told you to).
+3. Optionally set **Location for next items** or **Status for next items** (only if your manager told you to). **— No change** leaves status alone.
 4. Scan barcodes (or type/paste). When a match is found, the asset is added to the event list.
 5. If you scan the same asset again on that list, you get a **warning** — it does not create a duplicate row. Move on.
-6. Scanning a **rack or road case** can also add its **child** assets. See [[Parent-child-and-racks]].
-7. Codes that do not match become **unknown scans**. Leave them; do not invent a new asset on the floor. Your inventory lead will clean them up ([[Reports-explained]]).
-8. When finished, **close the session**.
+6. Scanning a **rack or road case** adds its direct **child** assets (marked **Child**). See [[Parent-child-and-racks]].
+7. A **kanban tag** on a consumable bin is not this screen. That QR opens **Kanban stock update** and changes **On hand**. Do not type it into **Scan or type barcode / ID**. See [[Module-Stock-consumables]].
+8. Other codes that do not match become **unknown scans**. Leave them; do not invent a new asset on the floor. Your inventory lead will clean them up ([[Reports-explained]]).
+9. When finished, **Save & close**.
 
 **Done when:** Your event list shows the kit you saw, and the session is closed. Your manager will run **Reports → Compare**.
 
@@ -72,6 +75,8 @@ If the camera does not open, stop and follow [[Phone-and-PWA-setup]] — do not 
 1. Find the asset (from the scan result, **Assets** search, or the list).
 2. Open the **Maintenance** tab.
 3. Add a **Fault** (or **Service** / **Note** as appropriate) and attach a photo if useful.
+
+![Asset Maintenance tab for adding Fault, Service, or Note entries](images/asset-maintenance.png)
 
 Details: [[Maintenance-and-faults]].
 
@@ -85,6 +90,7 @@ Details: [[Maintenance-and-faults]].
 |----|--------|
 | Use the `https://` URL and Home Screen shortcut | Use plain `http://` on phones — camera will fail |
 | Scan into the named event list for today’s job | Create new assets from unknown codes |
+| Leave kanban QRs for the stock page ([[Module-Stock-consumables]]) | Type a kanban QR into **Scan** — it is a stock link, not an asset barcode |
 | Note unknown scans and tell the inventory lead | Ignore duplicate-scan warnings by scanning again “to be sure” |
 | Log faults on **Maintenance** | Put faults only in chat or a sticky note |
 | Stay online while scanning | Expect offline queue / later sync |
@@ -93,6 +99,7 @@ Details: [[Maintenance-and-faults]].
 
 ## Related
 
+- [[Module-Stock-consumables]]
 - [[Phone-and-PWA-setup]]
 - [[Stocktake-playbook]]
 - [[Maintenance-and-faults]]

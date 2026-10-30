@@ -10,8 +10,8 @@ Enablement: [[Preview-features]].
 
 ## Enablement
 
-1. Enable **Asset connections** under Profile → Developer features for people who will maintain wiring data.
-2. Confirm asset **Connections** tabs and **Data → Connection types** (wording may vary) appear.
+1. Enable **Asset connections** for the people who will maintain wiring data ([[Preview-features]]). Saving a link needs **Manage interfaces, connections, buses, and rack placements**.
+2. Confirm the asset **Connections** tab and **Data → Connection types** appear. **Connection types** also needs **Manage interfaces, connections, buses, and rack placements**.
 3. Confirm **Reports → Connection map** is available.
 
 **Done when:** Two test assets show a link on the map report.

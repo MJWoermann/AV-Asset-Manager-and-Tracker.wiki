@@ -51,7 +51,7 @@ Follow this order. Skip ahead only if a previous step is already green for your 
 
 1. Sign in as an administrator.  
 2. Create accounts for the pilot team.  
-3. Assign each person exactly one app role: **Admin**, **Inventory manager**, or **Scanner**.  
+3. Assign each person exactly one app role: **Administrator**, **Inventory manager**, **Scanner**, **External repairer**, or a custom role. Tick departments for non-admins.  
 4. Share the URL and how they sign in (password or SSO).
 
 **Password rules** (when setting or changing a password): at least 8 characters, one uppercase letter, and one number **or** symbol. Examples that work: `Stocktake1`, `Warehouse!`. Details: [[Roles-and-permissions]].

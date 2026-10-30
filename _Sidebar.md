@@ -14,6 +14,7 @@
 * [[Stocktake-playbook]]
 * [[Find-and-update-assets]]
 * [[Maintenance-and-faults]]
+* [[Repairs-and-spares]]
 * [[Files-and-manuals]]
 * [[Import-export-cookbook]]
 * [[Reports-explained]]

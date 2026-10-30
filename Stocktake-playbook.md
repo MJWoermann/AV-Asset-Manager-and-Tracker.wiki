@@ -36,18 +36,26 @@ Avoid `test`, `list1`, or reusing last year’s event list without clearing it.
 
 **Done when:** Both lists exist and scanners know the names before they open Scan.
 
+![Lists page with Event and Inventory list types used for stocktakes](images/lists-overview.png)
+
+Opening an inventory list shows the expected kit for that scope:
+
+![Inventory list detail with searchable assets for a named stocktake](images/inventory-list-detail.png)
+
 ---
 
 ## During the session (scanners)
 
 1. Open **Scan** → start session → choose **event list** (± **inventory list** for live feedback).
-2. Optionally set session default **location** / **status** only if the manager briefed it.
+2. Optionally set **Location for next items** or **Status for next items** only if the manager briefed it. **— No change** leaves status alone.
 3. Scan (or type) codes. Work stays online and saves as you go.
 4. **Duplicate scan:** warning only — asset is already on the event list. Do not keep re-scanning “to be sure.”
-5. **Rack / case (parent):** scanning the parent can add **children** automatically. Spot-check that children look right; fix wrong parents later ([[Parent-child-and-racks]]).
+5. **Rack / case (parent):** scanning the parent adds its **direct** children to the event list. In **Added this session** those rows are marked **Child**, and the message is **Added** the parent name **with** N **child asset(s).** Grandchildren stay off until you scan the asset that holds them. Spot-check the children; fix **Parent asset** later ([[Parent-child-and-racks]]).
 6. **Unknown scan:** leave it. Photograph the label if useful and tell the champion. Do not create assets from memory on the floor.
 7. Log obvious damage as a **Fault** on Maintenance when you find it ([[Maintenance-and-faults]]).
 8. **Close the session** when the area is finished.
+
+![Scan to event session: list selection, barcode entry, and missing-asset rows from the current session](images/scan-to-event.png)
 
 **Done when:** Event list reflects what was seen; session closed; unknowns flagged to the lead.
 
@@ -79,6 +87,10 @@ Avoid `test`, `list1`, or reusing last year’s event list without clearing it.
 - Prefer one event list per day or shift, or a clearly named continuation list.
 - Do not mix two unrelated warehouses into one event list.
 
+### Consumable bins (kanban tags)
+
+A kanban QR is not an asset barcode. Leave **Scan** for serialised kit. Scanning the tag on a tape bin or connector pack opens **Kanban stock update** and changes **On hand** for that stock item. It does not join the event list and it does not show up in **Reports → Compare**. Steps for the person counting, and for the manager afterwards: [[Module-Stock-consumables]].
+
 ### Hire / show returns
 
 Use the show-specific flow in [[Hire-and-show-kit-prep]] (load-out scan, return Compare, faults on return).
@@ -96,5 +108,6 @@ Keep lists and champions per site where possible ([[Multi-site-operations]]).
 - [[Reports-explained]]
 - [[Find-and-update-assets]]
 - [[Parent-child-and-racks]]
+- [[Module-Stock-consumables]]
 - [[Hire-and-show-kit-prep]]
 - [[Barcode-and-scanning-hardware]]

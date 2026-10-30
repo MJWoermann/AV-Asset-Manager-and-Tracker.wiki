@@ -15,7 +15,7 @@
 |---------|--------|-----|
 | Cannot sign in with password | Caps lock; account exists; role assigned | Admin creates/resets under Users. Password must meet complexity — [[Account-lifecycle]] |
 | SSO button missing / errors | Provider enabled; redirect URI; `.env` secrets; domain list | [[SSO-Google-and-Microsoft]] — SSO is existing users only |
-| 403 after login | User has no app role | Assign `admin`, `inventory_manager`, or `scanner` — [[Roles-and-permissions]] |
+| 403 after login | User has no app role, or an **External repairer** opened a staff page | Assign a role — [[Roles-and-permissions]]. External repairers use **Repairs** only. |
 | Locked out / too many attempts | Login throttle | Wait, then retry; admin resets password |
 
 ---

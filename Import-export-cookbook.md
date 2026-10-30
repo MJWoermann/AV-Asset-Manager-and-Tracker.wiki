@@ -12,9 +12,11 @@ First-time spreadsheet cutover (clean IDs, dual-run, retire sheets): [[Migration
 
 | Action | Who |
 |--------|-----|
-| Import Excel/CSV | Inventory manager, Admin |
-| Export assets or a list | Roles that can access the export action (managers typically) |
-| Configure export columns | Admin |
+| Import Excel/CSV | **Run spreadsheet imports** (Inventory manager, Administrator) |
+| Export assets, a list, or checkout holdings | **Export assets, lists, and checkout holdings** (Inventory manager, Administrator) |
+| Configure export columns | **Export columns, storage, SSO, and email settings** (Administrator) |
+
+![Import assets page for uploading a CSV or Excel workbook](images/import-assets.png)
 
 ---
 
@@ -78,6 +80,8 @@ Import prefers matching existing assets on identifier fields such as:
 1. Export **all assets** or a **specific list** to Excel/CSV.
 2. Admins configure which columns appear under **Export columns**.
 3. Use list export for hire packs and show folders ([[Hire-and-show-kit-prep]]).
+
+![Admin Export columns: choose fields for asset exports and list exports](images/admin-export-columns.png)
 
 ---
 

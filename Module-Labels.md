@@ -10,7 +10,7 @@ Enablement overview: [[Preview-features]]. Identifier strategy: [[Barcode-and-sc
 
 ## Enablement
 
-1. Admin/user enables **Label generator** under **Profile → Developer features**.
+1. Enable **Label generator** for the people who will print tags ([[Preview-features]]). Viewing and printing needs **View shelf tag layouts and PDFs**. Editing a layout needs **Manage shelf tag layouts**.
 2. Confirm **Reports → Labels** (and print actions on Assets/lists) appear.
 3. Agree which identifier field is printed as the primary barcode (AST#, TP barcode, etc.).
 

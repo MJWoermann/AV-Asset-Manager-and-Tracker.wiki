@@ -16,13 +16,13 @@ Enablement overview: [[Preview-features]]. This module is shipped in the app but
 | A named engineer/rigger owns the data | Nobody will update checklists after the show |
 | Item types may carry rigging weight / calculator support | Scanners would only be confused by extra menus |
 
-**Done when:** Only rigger/engineer roles (plus covering admins) have the **Rigging** developer feature enabled.
+**Done when:** Only the rigger or engineer who owns the work (plus covering admins) has **Rigging** enabled.
 
 ---
 
 ## Enablement
 
-1. Admin enables **Rigging** under **Profile → Developer features** for the right users.
+1. Enable **Rigging** for the rigger or engineer who owns it ([[Preview-features]]). Opening Rigging needs **View rigging events and calculators**. Creating or editing a rig event needs **Manage rigging events and calculations**.
 2. Confirm Rigging / Rig events navigation appears for those users.
 3. Optionally mark item types with rigging calculator support and default weights where your process needs them.
 

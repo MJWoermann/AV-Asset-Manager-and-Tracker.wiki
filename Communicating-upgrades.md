@@ -81,7 +81,7 @@ Keep a short archive for staff in [[Release-notes-index]] when you start version
 When enabling [[Preview-features]] (connections, RU, labels, stock, rigging):
 
 1. Sponsor agrees staging ([[Organizational-change-ADKAR]] — don’t distract from core habit).
-2. Announce **who** should turn on Profile → Developer features (per user).
+2. Announce **who** should receive the feature: administrators on their own Profile, everyone else via Admin → Roles ([[Preview-features]]).
 3. Call out risks (especially **guest stock QR** — treat like physical keys).
 4. Update housekeeping expectations ([[Housekeeping-checklist]]).
 

@@ -23,7 +23,10 @@ This page is about product limits, not temporary bugs. For day-to-day gotchas, s
 |------------|----------------------|-------------------|
 | **No SSO JIT provisioning** | Google/Microsoft sign-in only works for users an admin already created. | Create accounts (and roles) before inviting people to SSO. [[SSO-Google-and-Microsoft]] |
 | **No self-registration (default)** | `ALLOW_REGISTRATION` defaults false; staff cannot sign up. | Admins create users. Keep registration off on production. |
-| **Roleless users get 403** | Authenticated but without `admin` / `inventory_manager` / `scanner` cannot use the app or get API tokens. | Always assign a role when creating a user. |
+| **Roleless users get 403** | A signed-in user with no role cannot use the app or get an API token. | Always assign a role when creating a user. Built-in roles include **External repairer**; custom roles are allowed. [[Roles-and-permissions]] |
+| **External repairer is not a staff login** | That role only opens assigned repairs (and **Details** / **Maintenance** on those assets). Dashboard, Scan, Assets, and the API return **403**. | Use Scanner or a custom role when the person also stocktakes. [[Repairs-and-spares]] |
+| **Non-admins need a department** | With no department ticked, Profile says the account needs a department membership before inventory data appears. Locations and the catalogue stay shared. | Tick **Departments** on the user. Administrators use **Departments to show**. |
+| **Checkout user list is built-in roles** | **Checked out to (user)** and repair **Assignee** list **Administrator**, **Inventory manager**, **Scanner**, and **External repairer** only. | Use **Guest** (name, email, company) for someone on a custom role, or give them a built-in role. |
 | **No soft-disable user flag** | Offboarding is delete-oriented today; there is no “disabled but retained login” switch. | Delete leavers promptly; plan admin succession. History retains actor identity. [[Account-lifecycle]] |
 | **Email verification not used for access** | Access is role-gated, not “must click mail link.” | Fine for isolated LEMP; still treat mailbox compromise via IdP as an SSO risk. |
 
@@ -45,7 +48,7 @@ This page is about product limits, not temporary bugs. For day-to-day gotchas, s
 | Limitation | What it means for you | Workaround / plan |
 |------------|----------------------|-------------------|
 | **Guest stock QR risk** | A live token URL lets someone adjust that stock item without login (rate-limited). | Print only in controlled stores; revoke unused tokens; set `STOCK_GUEST_ENABLED=false` if unused. [[Module-Stock-consumables]] |
-| **Preview modules hidden until enabled** | Connections, RU visualiser, labels, stock, etc. stay invisible per user until an admin enables them. | Stage deliberately after core scan → Compare habit sticks. [[Preview-features]] |
+| **Preview modules hidden until enabled** | Connections, RU visualiser, labels, stock, etc. stay hidden until an administrator enables them (own account on Profile; other users on their role). The role also needs the matching permission before those screens save. | Stage deliberately after core scan → Compare habit sticks. [[Preview-features]] |
 | **Rigging and other modules** | Some shipped capabilities are lightly documented in repo docs; wiki module pages carry staff SOPs. | Enable only when the org owns the process. [[Module-Rigging]] |
 
 ---

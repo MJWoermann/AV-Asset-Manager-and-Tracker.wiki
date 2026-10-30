@@ -28,7 +28,7 @@ Do not use guest stock QR as an integration bus — it is a bearer label for sto
 | | Import / export | REST API |
 |--|-----------------|----------|
 | Best for | Bulk human-operated loads | Automation, scanners, middleware |
-| Auth | Signed-in inventory manager / admin in browser | Sanctum Bearer token + app role |
+| Auth | Signed-in user with **Run spreadsheet imports** or **Export assets, lists, and checkout holdings** | Sanctum Bearer token plus staff access and the route permission |
 | Preview / mapping | Yes | Your code owns validation |
 | Compare after load | Use Reports → Compare | `POST /api/lists/compare` or web Compare |
 | History | Audited via normal writes | Same append-only audit trail |

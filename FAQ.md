@@ -32,7 +32,7 @@ The installable shell is not an offline database. Data operations always talk to
 
 ### I signed in but get 403 / “forbidden”
 
-Your user likely has **no application role** (`admin`, `inventory_manager`, or `scanner`). Ask an admin to assign one. Roleless users are blocked on purpose. See [[Roles-and-permissions]].
+Your user likely has **no application role**. Ask an admin to assign one (**Administrator**, **Inventory manager**, **Scanner**, **External repairer**, or a custom role). Roleless users are blocked on purpose. An external repairer who opens Dashboard, Scan, or Assets also gets **403** — that role only reaches assigned repairs. See [[Roles-and-permissions]].
 
 ### Why doesn’t Microsoft/Google sign-in create my account?
 
@@ -94,7 +94,7 @@ Match keys must line up (serial, FMI AST#, MAC, RIG tag, TP barcode, etc.). Blan
 
 ### Who can delete a maintenance entry?
 
-Scanners can **add** logs; inventory managers and admins can **delete** them when appropriate. [[Maintenance-and-faults]].
+Adding a log needs **Create and update assets**. Deleting one needs **Delete assets, maintenance logs, and duplicate tools** (Inventory manager and Administrator by default). [[Maintenance-and-faults]].
 
 ### How big can uploads be?
 

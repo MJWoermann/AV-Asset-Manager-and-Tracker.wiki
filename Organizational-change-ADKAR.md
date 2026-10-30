@@ -78,7 +78,7 @@ Questions: [champion name] or [inventory lead]. IT issues: [IT contact].
 
 1. Spreadsheet stocktakes and “whoever last touched it” tracking cost time and lost kit.
 2. AV Asset Manager is our shared catalogue + barcode stocktake tool. Phone install is fine; you still need network and HTTPS for the camera.
-3. Accounts are created by admins. Roles: scanners run sessions; managers own lists/import/compare; admins own users and server settings.
+3. Accounts are created by admins. Built-in roles: scanners run sessions; managers own lists, import, and Compare; administrators own users and settings; external repairers only see assigned repairs. Custom roles are allowed ([[Roles-and-permissions]]).
 4. After cutover, this app is the record of truth for location and status. Chat is for coordination, not the master list.
 5. Champions: [names]. First live stocktake: [date / aisle / case family].
 

@@ -21,6 +21,21 @@ Core scan mechanics: [[Stocktake-playbook]]. Status vocabulary: [[Asset-lifecycl
 
 ---
 
+## Who has the unit (Checkout)
+
+Lists answer “what should be on this job.” **Checkout** answers “who is holding this unit right now.”
+
+1. Open the asset → **Checkout**.
+2. Set **Purpose** (use **Hire** for a hire or show loan). Pick **User** or **Guest**, set **Expected return**, then **Check out**.
+3. When it returns, **Return** on that tab.
+4. To see every open loan, overdue date, or model still out, open **Reports → Checkout holdings** ([[Reports-explained]]). That report needs **Export assets, lists, and checkout holdings**.
+
+Field steps for the form: [[Find-and-update-assets]]. A repair loan can link a repair ([[Repairs-and-spares]]).
+
+**Done when:** Every unit that left the building has an open checkout or is back to **Returned**.
+
+---
+
 ## Load-out (crew + warehouse handoff)
 
 | Warehouse | Crew |
@@ -73,6 +88,8 @@ Optional: session default status **On Event** when management wants load-out to 
 
 - [[Stocktake-playbook]]
 - [[Reports-explained]]
+- [[Find-and-update-assets]]
+- [[Repairs-and-spares]]
 - [[Asset-lifecycle-and-status]]
 - [[Parent-child-and-racks]]
 - [[Maintenance-and-faults]]

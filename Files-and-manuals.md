@@ -48,6 +48,8 @@ On **Maintenance**, attach evidence on the log entry when the photo belongs to t
 
 Inventory managers and admins have a central **Files** index under **Data** for search and housekeeping.
 
+![File library under Data: search by title or filename and browse uploaded files](images/file-library.png)
+
 Housekeeping tips:
 
 1. Delete obvious duplicates and orphaned uploads.

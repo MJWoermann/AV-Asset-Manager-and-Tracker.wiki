@@ -20,7 +20,7 @@ AV Asset Manager replaces spreadsheet drift and “ask the person who last moved
 
 | Criterion | What “done” looks like |
 |-----------|------------------------|
-| **Roles assigned** | Every active user has `admin`, `inventory_manager`, or `scanner` ([[Roles-and-permissions]]) |
+| **Roles assigned** | Every active user has one role (built-in or custom) and non-admins have a department ([[Roles-and-permissions]]) |
 | **Champions named** | At least one peer coach per site or shift who can unblock scanners ([[Champions-and-training]]) |
 | **Master data ready** | Locations, item types, and identifier/barcode fields populated for pilot scope ([[Data-standards]]) |
 | **First real stocktake** | Scan session → event list → [[Reports-explained|Reports → Compare]] on live kit |

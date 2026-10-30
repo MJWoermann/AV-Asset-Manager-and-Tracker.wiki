@@ -50,12 +50,14 @@ Without Full Trust, Safari may still treat the site as untrusted and the camera 
 
 Managed phones that block user CAs need IT / MDM — you cannot fix that from the Scan page.
 
-![Phone certificate trust steps](images/phone-ca-trust.png)
-
 ### 3. Sign in once in the browser
 
 1. Sign in with your account.
 2. Confirm Dashboard or Scan loads.
+
+On a phone, open the menu to reach Scan, Assets, Lists, and Reports:
+
+![Mobile navigation drawer showing Dashboard, Scan, Assets, Lists, Reports, and Data sections](images/mobile-nav-menu.png)
 
 ### 4. Add to Home Screen (PWA)
 
@@ -77,6 +79,8 @@ Managed phones that block user CAs need IT / MDM — you cannot fix that from th
 1. Open **Scan** from the shortcut.
 2. Allow camera permission.
 3. Scan a known barcode or type a code as fallback.
+
+![Scan to event on mobile: choose event and inventory lists, then Start camera or type a barcode](images/scan-to-event-mobile.png)
 
 **Done when:** A known asset matches. If not, see Troubleshooting below before the stocktake starts.
 

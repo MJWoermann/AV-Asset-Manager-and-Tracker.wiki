@@ -26,6 +26,8 @@ Important status/location changes also appear on the read-only **History** tab. 
 
 If a fault takes the unit out of circulation, also set asset **status** (e.g. **Damaged** or **Maintenance**) so stocktakes and hire prep stay honest.
 
+To turn a fault into a work order, tick **Start repair now** or use **Start repair** on the fault, and set **Assignee (optional)**. Procedures, the spares register, and what an external repairer can open: [[Repairs-and-spares]].
+
 ---
 
 ## Staff steps — add a log
@@ -36,6 +38,8 @@ If a fault takes the unit out of circulation, also set asset **status** (e.g. **
 4. Write what you saw, when, and any serial/port that failed.
 5. Attach a photo or PDF if it helps the next tech ([[Files-and-manuals]] — jpg/png/webp/pdf and similar, up to **25 MB** per file).
 6. Save. Update **status** on Details if the unit should not go back on a show.
+
+![Asset Maintenance tab: log entry form and history filters](images/asset-maintenance.png)
 
 **Done when:** The new line appears under Maintenance, and status reflects availability.
 
@@ -48,6 +52,8 @@ If a fault takes the unit out of circulation, also set asset **status** (e.g. **
 | Add maintenance logs | ✓ | ✓ | ✓ |
 | Attach files on maintenance | ✓ | ✓ | ✓ |
 | Delete maintenance logs | | ✓ | ✓ |
+
+Deleting a log uses **Delete assets, maintenance logs, and duplicate tools**. A custom role follows the boxes on **Admin → Roles** ([[Roles-and-permissions]]).
 
 Managers should delete only duplicates, spam, or clearly wrong entries — not to hide a fault trail. Prefer a new **Service** entry that closes out the work.
 
@@ -64,6 +70,7 @@ Managers should delete only duplicates, spam, or clearly wrong entries — not t
 ## Related
 
 - [[Quickstart-Scanner]]
+- [[Repairs-and-spares]]
 - [[Asset-lifecycle-and-status]]
 - [[Files-and-manuals]]
 - [[Find-and-update-assets]]

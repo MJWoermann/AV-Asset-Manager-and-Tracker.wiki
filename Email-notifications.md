@@ -26,8 +26,11 @@ Secrets stay in **`.env`**. Never paste passwords or client secrets into the adm
 
 ### Staff / Admin
 
-1. Admin enables **Email integration** on the user’s Profile → Developer features.  
+1. Enable **Email integration** for the people who will use mail ([[Preview-features]]). Email settings need **Export columns, storage, SSO, and email settings**. Applying inbound mail needs **Apply or reject inbound email actions**.  
 2. Admin → **Email**: enable integration, choose driver (`gmail` | `outlook` | `smtp`), set from overrides / mailbox / poll interval.  
+
+![Admin Email settings: SMTP status, driver, and inbound IMAP options](images/admin-email.png)
+
 3. Configure recipients and templates (seeded defaults exist after install/seed).  
 4. Align From-address with SPF/DKIM for your domain.
 

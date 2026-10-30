@@ -67,7 +67,7 @@ Locations are hierarchical (site → room / store → bay, etc.). Staff should b
 1. Names match how the warehouse talks (“Bay 3”, not cryptic codes nobody uses on the radio).
 2. One place = one node. Don’t duplicate “Store A” under two sites.
 3. When kit moves, update **Details → location** the same day ([[Why-daily-use-matters]]).
-4. Parent/child: children usually inherit parent location — model racks/cases deliberately ([[Parent-child-and-racks]]).
+4. Parent/child: while **Parent asset** is set, the child uses the parent’s location. Move the parent when the case moves ([[Parent-child-and-racks]]).
 5. Retire dead locations (no assets, no plans) via housekeeping — don’t leave ghost rooms that confuse filters ([[Housekeeping-checklist]]).
 
 **Done when:** Pilot locations exist and match aisle/bay language; scanners can pick the right place without asking.
@@ -94,6 +94,7 @@ Locations are hierarchical (site → room / store → bay, etc.). Staff should b
 1. Types cover the pilot kit; add custom fields only where you will actually filter, print, or import them.
 2. Keep field sets stable before training at scale — mid-training schema thrash confuses everyone.
 3. Optional modules (labels, stock, connections, RU, rigging) stay **off** until core scan → compare habit sticks ([[Preview-features]]).
+4. Rack elevations: tick **Supports RU visualiser** on the rack item type, and set **RU height** on the rack asset. Half-width gear is **Width** → **Half** on the placement, with **Position** **Left** or **Right** ([[Module-RU-visualiser]]). A custom-field **Width** on a rack dimension set is a measurement, separate from that dropdown.
 
 ---
 
@@ -116,5 +117,6 @@ Locations are hierarchical (site → room / store → bay, etc.). Staff should b
 - [[Barcode-and-scanning-hardware]]
 - [[Asset-lifecycle-and-status]]
 - [[Parent-child-and-racks]]
+- [[Module-RU-visualiser]]
 - [[Stocktake-playbook]]
 - [[Glossary]]

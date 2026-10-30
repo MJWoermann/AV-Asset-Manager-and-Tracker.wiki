@@ -5,7 +5,7 @@
 
 AV Asset Manager is a **self-hosted web app** for tracking AV equipment and running barcode stocktakes — a shared catalogue, scan sessions on phone or desktop, and Compare reports that show what you expected versus what you found.
 
-![Product overview](images/home-overview.png)
+![Dashboard overview showing Scan, Assets, warranty widgets, and assets-by-type cards](images/home-overview.png)
 
 ---
 
@@ -16,7 +16,8 @@ AV Asset Manager is a **self-hosted web app** for tracking AV equipment and runn
 | New to the product / rolling it out | [[Start-here]] |
 | A **scanner** on the warehouse or venue floor | [[Quickstart-Scanner]] · [[Phone-and-PWA-setup]] · [[Stocktake-playbook]] |
 | An **inventory manager** (lists, import, Compare) | [[Quickstart-Inventory-Manager]] · [[Import-export-cookbook]] · [[Reports-explained]] |
-| An **admin** (users, storage, SSO) | [[Quickstart-Admin]] · [[Roles-and-permissions]] · [[Account-lifecycle]] |
+| An **admin** (users, roles, departments, storage, SSO) | [[Quickstart-Admin]] · [[Roles-and-permissions]] · [[Account-lifecycle]] |
+| An **external repairer** (assigned repairs only) | [[Repairs-and-spares]] · [[Roles-and-permissions]] |
 | **IT** deploying or hardening the server | [[Deploy-Ubuntu-Nginx]] · [[Self-signed-TLS-and-device-trust]] · [[Security-hardening]] |
 | A **sponsor / champion** keeping data fresh | [[Why-daily-use-matters]] · [[Freshness-cadence]] · [[Go-live-checklist]] |
 | Looking up a term or gotcha | [[Glossary]] · [[FAQ]] · [[Known-limitations]] |
@@ -29,15 +30,14 @@ AV Asset Manager is a **self-hosted web app** for tracking AV equipment and runn
 |------------------|-----|
 | Stocktake a warehouse aisle or show kit | Scan → event list → [[Reports-explained\|Compare]] |
 | Find and update a piece of kit | [[Find-and-update-assets]] by barcode, AST#, serial, and more |
-| Log faults and service | [[Maintenance-and-faults]] on the asset (with optional files) |
+| Log faults and service | [[Maintenance-and-faults]] on the asset; work orders in [[Repairs-and-spares]] |
+| See who still has kit | Asset **Checkout**, then [[Reports-explained\|Checkout holdings]] |
 | Load or sync from spreadsheets | [[Import-export-cookbook]] / [[Migration-from-spreadsheets]] |
 | Print shelf or bag labels | [[Module-Labels]] (preview feature) |
 
 The app installs on a phone like a Progressive Web App, but **scanning and saving need a network connection**. Camera scan on phones requires **HTTPS**. See [[Known-limitations]] and [[Phone-and-PWA-setup]].
 
 ---
-
-
 
 ## Getting around
 
@@ -60,5 +60,6 @@ Main menu (desktop and phone): **Dashboard**, **Scan**, **Assets**, **Lists**, *
 
 * [[Start-here]]
 * [[Roles-and-permissions]]
+* [[Repairs-and-spares]]
 * [[FAQ]]
 * [[Support-and-escalation]]
