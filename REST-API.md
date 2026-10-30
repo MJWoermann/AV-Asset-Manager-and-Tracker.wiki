@@ -9,6 +9,8 @@
 
 Prefer spreadsheet import for one-off catalogue loads — [[Integrations-overview]] · [[Import-export-cookbook]].
 
+Microsoft Copilot uses a different endpoint: Passport OAuth at `/mcp/av-assets`, scope `mcp:use`. A Sanctum token from this page does not authenticate that route — [[CoPilot-MCP]].
+
 ---
 
 ## Base URL and auth
@@ -104,6 +106,7 @@ Broader hardening: [[Security-hardening]].
 ## Related
 
 * [[Integrations-overview]]
+* [[CoPilot-MCP]]
 * [[Account-lifecycle]]
 * [[Roles-and-permissions]]
 * [[Environment-variables]]

@@ -66,6 +66,7 @@
 ### Integrate
 * [[Integrations-overview]]
 * [[REST-API]]
+* [[CoPilot-MCP]]
 
 ### Reference
 * [[FAQ]]

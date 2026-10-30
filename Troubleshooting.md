@@ -74,6 +74,15 @@
 
 ---
 
+## CoPilot MCP
+
+| Symptom | Checks | Fix |
+|---------|--------|-----|
+| Copilot wizard or **Authorize** fails | Redirect domain, Passport keys, HTTPS reachability | [[CoPilot-MCP]] |
+| Agent is forbidden or unauthenticated | Role, permission, Passport connection vs Sanctum token | [[CoPilot-MCP]] · [[Roles-and-permissions]] |
+
+---
+
 ## Network
 
 | Symptom | Checks | Fix |
@@ -96,6 +105,7 @@
 ## Related
 
 * [[FAQ]]
+* [[CoPilot-MCP]]
 * [[Known-limitations]]
 * [[Support-and-escalation]]
 * [[Security-hardening]]

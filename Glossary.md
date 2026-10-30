@@ -60,6 +60,7 @@ Jargon is defined once here. Other pages link back instead of re-explaining.
 | **Preview / developer features** | Optional modules (connections, RU visualiser, labels, stock, etc.). Administrators tick their own flags under Profile → Developer features. Other users receive them from Admin → Roles. The role also needs the matching permission before those screens save. Until enabled, related menus and tabs stay hidden. See [[Preview-features]]. |
 | **Kanban tag / guest stock QR** | Printed QR for one consumable (**kanban-a** and **kanban-b** are two tags for the same item). The code opens **Kanban stock update** without a login and changes **On hand** (**Count**, **Restock**, or **Breakage**). It is not an asset barcode, and it does not go on an event list. Treat the live tag like a key. See [[Module-Stock-consumables]]. |
 | **REST API** | Bearer-token HTTP API for integrations (assets, lists, compare, scan). See [[REST-API]]. |
+| **CoPilot MCP** | Microsoft Copilot Studio connection to this app over MCP at `/mcp/av-assets`. Staff authorize with Passport; actions use their role and department. See [[CoPilot-MCP]]. |
 
 ---
 

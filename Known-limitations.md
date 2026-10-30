@@ -24,7 +24,8 @@ This page is about product limits, not temporary bugs. For day-to-day gotchas, s
 | **No SSO JIT provisioning** | Google/Microsoft sign-in only works for users an admin already created. | Create accounts (and roles) before inviting people to SSO. [[SSO-Google-and-Microsoft]] |
 | **No self-registration (default)** | `ALLOW_REGISTRATION` defaults false; staff cannot sign up. | Admins create users. Keep registration off on production. |
 | **Roleless users get 403** | A signed-in user with no role cannot use the app or get an API token. | Always assign a role when creating a user. Built-in roles include **External repairer**; custom roles are allowed. [[Roles-and-permissions]] |
-| **External repairer is not a staff login** | That role only opens assigned repairs (and **Details** / **Maintenance** on those assets). Dashboard, Scan, Assets, and the API return **403**. | Use Scanner or a custom role when the person also stocktakes. [[Repairs-and-spares]] |
+| **External repairer is not a staff login** | That role only opens assigned repairs (and **Details** / **Maintenance** on those assets). Dashboard, Scan, Assets, the API, and CoPilot MCP return **403**. | Use Scanner or a custom role when the person also stocktakes. [[Repairs-and-spares]] · [[CoPilot-MCP]] |
+| **CoPilot is the same permissions, not a second admin** | The Copilot agent can look up kit, stocktake, repairs, spares, and checkout. It cannot change users, SSO, storage, import, files, or history. | Use the web admin for those. [[CoPilot-MCP]] |
 | **Non-admins need a department** | With no department ticked, Profile says the account needs a department membership before inventory data appears. Locations and the catalogue stay shared. | Tick **Departments** on the user. Administrators use **Departments to show**. |
 | **Checkout user list is built-in roles** | **Checked out to (user)** and repair **Assignee** list **Administrator**, **Inventory manager**, **Scanner**, and **External repairer** only. | Use **Guest** (name, email, company) for someone on a custom role, or give them a built-in role. |
 | **No soft-disable user flag** | Offboarding is delete-oriented today; there is no “disabled but retained login” switch. | Delete leavers promptly; plan admin succession. History retains actor identity. [[Account-lifecycle]] |
@@ -72,6 +73,7 @@ Server sizing guidance (~10k assets / ~20 concurrent users on a typical LAN host
 
 * [[FAQ]]
 * [[Roles-and-permissions]]
+* [[CoPilot-MCP]]
 * [[Phone-and-PWA-setup]]
 * [[Security-hardening]]
 * [[Support-and-escalation]]

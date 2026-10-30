@@ -51,7 +51,7 @@ Main menu (desktop and phone): **Dashboard**, **Scan**, **Assets**, **Lists**, *
 2. **Daily use** — role quickstarts, stocktake and maintenance playbooks, modules  
 3. **Keep data fresh** — standards, cadence, champions, go-live (the product has no built-in “last verified” aging; process keeps inventory current)  
 4. **Self-host** — deploy, TLS/MDM, SSO, backup, monitoring for commercial IT  
-5. **Integrate** — REST API and when to use it vs import  
+5. **Integrate** — REST API, CoPilot MCP, and when to use them vs import  
 6. **Reference** — FAQ, limits, support, wiki upkeep, release notes  
 
 ---

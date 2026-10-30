@@ -101,6 +101,16 @@ Toggles and allowed domains are **not** in `.env` — Admin → SSO. Guide: [[SS
 
 ---
 
+## CoPilot MCP (Passport)
+
+| Variable | Purpose |
+|----------|---------|
+| `MCP_REDIRECT_DOMAINS` | Comma-separated redirect origins Copilot Studio may register. Leave empty until you connect Copilot. An empty list refuses every dynamic client. Do not set `*` |
+
+Also required, already listed above: HTTPS `APP_URL`. Generate Passport keys once with `php artisan passport:keys` (files under `storage/`, not `.env`). Guide: [[CoPilot-MCP]].
+
+---
+
 ## Optional / usually unused in LAN LEMP
 
 `AWS_*`, Redis, Memcached, broadcast — leave defaults unless you intentionally wire them.
@@ -123,6 +133,7 @@ Then `config:cache`. TLS: [[Self-signed-TLS-and-device-trust]].
 * [[Deploy-Ubuntu-Nginx]]
 * [[Security-hardening]]
 * [[SSO-Google-and-Microsoft]]
+* [[CoPilot-MCP]]
 * [[Email-notifications]]
 * [[Backup-and-storage]]
 * [[Troubleshooting]]

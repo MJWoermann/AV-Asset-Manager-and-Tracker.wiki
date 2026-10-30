@@ -14,6 +14,7 @@
 | Direction | What should work |
 |-----------|------------------|
 | **Inbound (staff → host)** | Web UI, PWA shell, Sanctum `/api/*`, file downloads via the app, optional guest stock QR |
+| **Inbound (Power Platform → host)** | HTTPS `POST /mcp/av-assets` and Passport `/oauth/*` when CoPilot MCP is in use — [[CoPilot-MCP]] |
 | **Outbound (host → internet)** | Only what SSO and email need (Google/Microsoft OAuth; SMTP and/or Microsoft Graph) |
 
 Do **not** put MariaDB or broad SSH on the staff Wi‑Fi path.
@@ -129,4 +130,5 @@ Prefer an egress allow-list or corporate proxy when IT can supply destination ra
 * [[Self-signed-TLS-and-device-trust]]
 * [[SSO-Google-and-Microsoft]]
 * [[Email-notifications]]
+* [[CoPilot-MCP]]
 * [[Troubleshooting]]
