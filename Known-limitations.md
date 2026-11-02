@@ -40,7 +40,7 @@ This page is about product limits, not temporary bugs. For day-to-day gotchas, s
 | **No per-file ACLs** | Any user with an app role can search/download/thumbnail attachments according to product rules — not per-file ownership. | Do not store highly sensitive HR/legal docs here; use org file policy. [[Data-privacy-and-retention]] · [[Security-hardening]] |
 | **History is append-only** | Nobody can edit or delete History rows for compliance/trust. | Correct mistakes with new changes, not by rewriting the past. |
 | **Audit log growth** | `audit_logs` accumulate over time as assets change. | Plan DB size and retention with IT; do not grant app DB users DELETE on audit tables if you follow hardening guidance. |
-| **Backup sensitivity** | SQL dumps include password hashes and operational data. | Protect backup disks; run restore drills. [[Disaster-recovery]] |
+| **Backup sensitivity** | SQL dumps include password hashes and operational data. Admin → Storage restore replaces that data, including sessions, so people must sign in again; older backups are CLI-only. | Protect backup disks; run restore drills. [[Disaster-recovery]] · [[Admin-Storage-UI]] |
 
 ---
 

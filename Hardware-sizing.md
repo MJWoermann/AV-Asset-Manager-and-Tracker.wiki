@@ -27,7 +27,7 @@ Handheld barcode guns and phone cameras are **client devices** — see [[Barcode
 
 - Single dedicated host; MariaDB on the same machine (typical LAN deploy)
 - ~20 concurrent interactive users (matches PHP-FPM `pm.max_children = 40` in [[Deploy-Ubuntu-Nginx]])
-- Workload: scanning, asset CRUD, Compare/export, occasional full import, nightly backup with `queue:work` + `schedule:run`
+- Workload: scanning, asset CRUD, Compare/export, occasional full import, nightly backup from `schedule:run` only (on-demand backup and restore still need `queue:work`)
 - Attachments may be local or on QNAP/SharePoint; backups often keep about seven copies when `BACKUP_DISK` is set
 
 ---

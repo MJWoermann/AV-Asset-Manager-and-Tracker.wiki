@@ -3,7 +3,7 @@
 **Who this is for:** IT applying application updates on a production LEMP host.  
 **What you will achieve:** pull new code, migrate the database, rebuild assets, and return the site from maintenance mode without skipping steps that break lists or History.
 
-*Verified against:* `scripts/update.sh` (maintenance mode, git pull, composer, npm build, migrate, caches, PHP-FPM reload).
+*Verified against:* `scripts/update.sh` (maintenance mode, git pull, composer, npm build, migrate, caches, PHP-FPM reload, queue-unit restart).
 
 **Done when:** the branded maintenance page cleared, `/up` is healthy, staff can sign in, and `php artisan migrate --force` has already run as part of the update.
 
@@ -29,7 +29,7 @@ sudo bash /var/www/av-asset-manager/scripts/update.sh
 Override defaults if your host differs:
 
 ```bash
-sudo WEB_USER=www-data PHP_FPM_SERVICE=php8.5-fpm bash /var/www/av-asset-manager/scripts/update.sh
+sudo WEB_USER=www-data PHP_FPM_SERVICE=php8.5-fpm QUEUE_SERVICE=av-asset-manager-queue bash /var/www/av-asset-manager/scripts/update.sh
 ```
 
 ### What the script does
@@ -42,7 +42,8 @@ sudo WEB_USER=www-data PHP_FPM_SERVICE=php8.5-fpm bash /var/www/av-asset-manager
 6. Rebuilds config / route / view caches  
 7. Fixes `storage` / `bootstrap/cache` (and SQLite) permissions  
 8. Reloads PHP-FPM  
-9. Brings the site back up (also on script failure / Ctrl+C via trap)
+9. Restarts `av-asset-manager-queue` when `/etc/systemd/system/av-asset-manager-queue.service` exists. Restart waits until the current job finishes, so a backup already in progress can hold the script for up to an hour. If the unit is not installed, the script says Admin → Storage backups stay queued until you add it  
+10. Brings the site back up (also on script failure / Ctrl+C via trap)
 
 **Always run migrations after pulling code.** Skipping `migrate` breaks asset list pages once the app expects columns such as `users.preferences`.
 
@@ -62,8 +63,11 @@ php artisan route:cache
 php artisan view:cache
 sudo chown -R www-data:www-data storage bootstrap/cache
 sudo systemctl reload php8.5-fpm
+sudo systemctl restart av-asset-manager-queue
 php artisan up
 ```
+
+Restart the queue unit only when it is installed. A restart waits for the job already running.
 
 If artisan fails because of ownership, reset for the deploy user, then re-run the update script (it restores `www-data` on writable paths):
 

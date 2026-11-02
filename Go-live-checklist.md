@@ -2,7 +2,7 @@
 
 **Who this is for:** Sponsor + inventory lead + IT/Admin running a single gate before pilot cutover.
 
-**What you will achieve:** One combined checklist — TLS/camera proof, cron/queue, backup dry-run, pilot import, first Compare, hypercare owners — so “we’re live” means ops and IT both signed off.
+**What you will achieve:** One combined checklist — TLS/camera proof, cron/queue, backup location test, pilot import, first Compare, hypercare owners — so “we’re live” means ops and IT both signed off.
 
 People process: [[Organizational-change-ADKAR]]. Owners: [[RACI-and-success-criteria]]. Day-one path: [[Start-here]].
 
@@ -36,10 +36,10 @@ Separate **IT steps** from **ops/staff steps** below.
 
 ### Background jobs and backup
 
-- [ ] `schedule:run` (or equivalent cron) healthy ([[Cron-queue-and-monitoring]])
-- [ ] Queue worker running if email/jobs require it
-- [ ] Backup path configured; **dry-run or test backup** completed ([[Backup-and-storage]], [[Admin-Storage-UI]])
-- [ ] Sponsor knows who owns restore / RTO expectations ([[Disaster-recovery]])
+- [ ] `www-data` cron runs `schedule:run` every minute ([[Cron-queue-and-monitoring]])
+- [ ] `av-asset-manager-queue` is running (`queue:work --timeout=3600`). **Backup now**, **Restore latest backup**, and attachment migration stay **Queued** without it. Nightly backup and email do not use this worker
+- [ ] `BACKUP_DISK` set; Admin → Storage **Test backup location** is **Done** and `backups/_write-test.txt` is on that disk ([[Backup-and-storage]], [[Admin-Storage-UI]])
+- [ ] Sponsor knows who owns restore / RTO expectations, and that restore replaces the database ([[Disaster-recovery]])
 
 ### Identity
 

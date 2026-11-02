@@ -3,7 +3,7 @@
 **Who this is for:** champions, admins, and IT during hypercare or incidents.  
 **What you will achieve:** go from symptom → checks → fix, with deep links into the right wiki page.
 
-*Verified against:* common production failure modes (HTTPS/camera, SSO, roles, import, mail/queue, env).
+*Verified against:* common production failure modes (HTTPS/camera, SSO, roles, import, mail/queue, storage/backup, env).
 
 **Done when:** the symptom is resolved or you have enough evidence for [[Support-and-escalation]].
 
@@ -46,7 +46,7 @@
 | Symptom | Checks | Fix |
 |---------|--------|-----|
 | Test email fails | Admin → Email; `.env`; outbound network | [[Email-notifications]] · [[Network-and-firewall]] |
-| Notifications never send | Cron `schedule:run`; `queue:work` | [[Cron-queue-and-monitoring]] |
+| Notifications, digests, or inbound replies never run | `www-data` cron `schedule:run`. Mail is not a queue job | [[Cron-queue-and-monitoring]] · [[Email-notifications]] |
 | Replies not becoming Notes | Poll interval; Message-ID preserved | Email inbound section |
 | Queue stuck | `failed_jobs`; worker process | Restart worker; fix env; retry |
 
@@ -96,9 +96,16 @@
 
 | Symptom | Checks | Fix |
 |---------|--------|-----|
-| No last backup | `BACKUP_DISK`; cron; queue | [[Backup-and-storage]] · [[Admin-Storage-UI]] |
-| Migration queued forever | Worker down | [[Cron-queue-and-monitoring]] |
-| Restore needed | Incident | [[Disaster-recovery]] |
+| No last backup / **No backup recorded yet.** | `BACKUP_DISK`; `sudo crontab -u www-data -l` | Nightly `app:backup` is `schedule:run` at 02:15 UTC, not the queue. [[Backup-and-storage]] · [[Cron-queue-and-monitoring]] |
+| Admin → Storage test or backup: `Unable to create a directory at /mnt/qnap/av-assets/backups` (job log **Failed**) | `findmnt` shows `cifs` and `uid=0`. `stat` shows `755 root root`. `sudo -u www-data touch` on the mount returns `Permission denied` | SMB/CIFS ignores `chown`. Remount with `uid`/`gid` of `www-data`, `forceuid,forcegid`, `file_mode=0664`, `dir_mode=0775`. [[Backup-and-storage]] |
+| **Backup now** stays **Queued**. The NAS only has `backups/_write-test.txt` | `pgrep -af "artisan queue:work"` prints nothing. `systemctl status av-asset-manager-queue` is inactive or missing | **Backup now** only inserts a database job. **Test backup location** writes its file in the web request and does not prove a worker is running. Install the worker. An SSH `queue:work` stops when you disconnect. [[Cron-queue-and-monitoring]] |
+| `app:restore` prints `Restore complete` but assets created after the backup are still there | The command never printed `Restore complete`, or it was an older build | Restore replaces each table. It does not merge. `max(created_at)` on `assets` must be at or before the dump time. [[Disaster-recovery]] |
+| `mysql restore failed` … `ERROR 1044` … `LOCK TABLES` | The client started, then MariaDB rejected `LOCK TABLES`. The named table may already be empty | Current restores strip `LOCK TABLES` / `UNLOCK TABLES`. Run the restore again as `www-data` |
+| `app:restore` prints `Unable to create a directory at …/storage/app/private/attachments/…` | The shell user is not `www-data`. `ls -ld storage/app/private` shows `www-data` | The SQL portion has already been applied. Re-run `sudo -u www-data php artisan app:restore <backup-path> --disk=… --force`. Success includes `attachments restored=N` |
+| `The mysql client is not installed, so the SQL dump cannot be restored` | `mysql` / `mariadb` not on `PATH` | Install package `mariadb-client` |
+| **Restore latest backup** reports `No backup found to restore.` | No `manifest.json` under `backups/` on the selected disk | Run **Backup now** or point **Backup disk** at the disk that holds the folders |
+| Migration or restore stays **Queued** | Worker down | [[Cron-queue-and-monitoring]] |
+| Restore of a named older folder | UI only restores the newest manifest | CLI as `www-data` — [[Disaster-recovery]] |
 
 ---
 

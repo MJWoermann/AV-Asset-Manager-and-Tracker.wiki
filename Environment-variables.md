@@ -53,7 +53,7 @@
 |----------|---------|
 | `FILESYSTEM_DISK` | Default Laravel disk (often `local`) |
 | `ATTACHMENTS_DISK` | `local` \| `qnap` \| `sharepoint` |
-| `BACKUP_DISK` | Optional; enables nightly `app:backup` when set |
+| `BACKUP_DISK` | Optional. When set, `schedule:run` runs nightly `app:backup` at 02:15 UTC |
 | `QNAP_DRIVER` | `mount` \| `sftp` \| `s3` |
 | `QNAP_MOUNT_PATH` | Host path for mount mode |
 | `QNAP_THROW` | Prefer `true` in production |
@@ -71,9 +71,14 @@ Details: [[Backup-and-storage]].
 | Variable | Production guidance |
 |----------|---------------------|
 | `QUEUE_CONNECTION` | `database` (typical) |
+| `DB_QUEUE_RETRY_AFTER` | **3900**. Must stay above the worker `--timeout=3600` so a long backup, restore, or migrate job is not reserved twice |
+| `PERF_BACKUP_DEFAULT_KEEP` | Default **7**. Used when CLI `--keep` or Admin → Storage **Keep newest** is left at the default |
+| `PERF_BACKUP_FORCE_QUEUE` | Default **true**. Hides the queue checkbox so **Backup now** and **Restore latest backup** queue |
+| `PERF_MIGRATE_FORCE_QUEUE` | Default **true**. Admin → Storage attachment migration always queues |
+| `PERF_THROTTLE_BACKUP` | Default **3** per minute for the `backup` rate limiter (backup and migrate) |
 | `CACHE_STORE` | `database` (typical) |
 
-Workers: [[Cron-queue-and-monitoring]].
+Workers: [[Cron-queue-and-monitoring]]. Disk setup: [[Backup-and-storage]]. Runtime overrides of the `PERF_*` backup keys (without editing `.env`) use `php artisan app:performance-limits`. Turning `backup_force_queue` or `migrate_force_queue` off is break-glass on a shared host — [[Security-hardening]].
 
 ---
 

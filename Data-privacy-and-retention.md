@@ -44,9 +44,11 @@ Asset catalogue fields (serials, barcodes, locations) are primarily **equipment*
 
 ## Backups and exports
 
-- Backups include SQL (with password hashes) and attachment blobs — confidential.  
+- Backups include a SQL dump (password hashes, the `sessions` table, and the other dumped tables) and attachment blobs. Treat the disk as confidential.  
+- A restore replaces every dumped table. It does not merge.  
 - Spreadsheet exports and Compare PDFs leave the system — treat like production data.  
-- `.env` secrets are **not** inside backup folders — keep them in a vault with its own retention — [[Backup-and-storage]] · [[Disaster-recovery]].
+- `.env` secrets are **not** inside backup folders — keep them in a vault with its own retention — [[Backup-and-storage]] · [[Disaster-recovery]].  
+- Default keep count is **7** (`backup_default_keep`, and **Keep newest** on Admin → Storage). That is a product default, not your retention policy.
 
 ---
 

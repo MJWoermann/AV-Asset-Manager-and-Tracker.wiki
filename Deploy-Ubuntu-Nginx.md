@@ -111,7 +111,7 @@ Rotate the install password after first login. Password policy details: [[Roles-
 | Email notifications | `.env` + Admin → Email + feature flag | [[Email-notifications]] |
 | Remote attachments / backups | `ATTACHMENTS_DISK` / `BACKUP_DISK` | [[Backup-and-storage]] |
 
-SSO signs in **existing** users only. Email needs `schedule:run` (and usually `queue:work`) — [[Cron-queue-and-monitoring]].
+SSO signs in **existing** users only. Email needs `schedule:run`. Mail is not a queue job — [[Cron-queue-and-monitoring]].
 
 ---
 
@@ -194,12 +194,17 @@ For production, restrict sources to staff subnets and admin SSH only — [[Netwo
 
 ## 7. Cron and queue (IT — do not skip)
 
+Nightly `app:backup` is `schedule:run` at **02:15 UTC** as `www-data` when `BACKUP_DISK` is set. It does not use the queue.
+
 ```bash
-# crontab -e as a user that can run artisan
+sudo crontab -u www-data -e
+```
+
+```bash
 * * * * * cd /var/www/av-asset-manager && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-Run a long-lived worker for queued backups, disk migration, and mail:
+On-demand backup, restore, and attachment migration use the queue. Mail is not a queue job. Run a long-lived worker:
 
 ```bash
 php artisan queue:work

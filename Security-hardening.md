@@ -73,7 +73,15 @@ Full variable list: [[Environment-variables]].
 - Dedicated `av_app` user (not root); bind `127.0.0.1`  
 - After migrate, revoke UPDATE/DELETE on `audit_logs` — [[Deploy-Ubuntu-Nginx]]  
 - Prefer MariaDB over SQLite in production  
-- Encrypt backup media; test restore — [[Disaster-recovery]]  
+- Encrypt backup media at rest; test restore on staging — [[Disaster-recovery]]  
+- SQL dumps include password hashes. Restore is destructive: CLI `app:restore`, and Admin → Storage **Restore latest backup** (current password). Treat the disk as confidential — [[Backup-and-storage]]  
+- Nightly backup needs `www-data` `schedule:run`. **Backup now**, **Restore latest backup**, and attachment migration need `queue:work --timeout=3600` with `DB_QUEUE_RETRY_AFTER=3900` — [[Cron-queue-and-monitoring]]  
+- Leave `backup_force_queue` and `migrate_force_queue` on (default). Sync backup/migrate on a shared host is break-glass only:
+
+```bash
+sudo -u www-data php artisan app:performance-limits set backup_force_queue false
+sudo -u www-data php artisan app:performance-limits set migrate_force_queue false
+```  
 
 ### 4. Filesystem and process
 
@@ -132,7 +140,7 @@ Deep networking: [[Network-and-firewall]].
 - [ ] MariaDB least privilege; audit_logs immutability revoke  
 - [ ] Nginx docroot `public/`; 25M body limits  
 - [ ] Secrets only in `.env`; SSO domains set if SSO on  
-- [ ] Backup disk private; restore tested; schedule + queue running  
+- [ ] Backup disk private; restore tested on staging; `www-data` cron for the 02:15 UTC backup; queue worker for Admin → Storage backup, restore, and migration  
 - [ ] `composer audit` clean or findings accepted  
 
 ### After each update
